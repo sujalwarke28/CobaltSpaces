@@ -1,0 +1,15 @@
+# ---- core (needed for a real LLM provider) ----
+openai>=1.40.0          # used for BOTH Groq and Gemini via OpenAI-compatible endpoints
+python-dotenv>=1.0.0
+
+# ---- chat UI ----
+# Two front ends share the same cobalt/ core:
+#   React + FastAPI  (api/ + web/)  -- the main UI
+#   Streamlit        (app.py)       -- kept as a zero-build fallback
+fastapi>=0.110.0
+uvicorn[standard]>=0.29.0
+streamlit>=1.36.0
+
+# ---- optional ----
+# google-genai>=1.0.0   # only if you want Gemini's NATIVE API instead of its OpenAI-compat endpoint
+# langfuse>=2.0.0       # optional tracing for the Task 5 accuracy report

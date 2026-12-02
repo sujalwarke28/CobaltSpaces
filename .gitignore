@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+*.db-journal
+outbox/
+
+# Scratch run output is ignored, but the evaluation report is a REQUIRED
+# deliverable (Task 5: "test log of 20 conversations with accuracy summary"),
+# so the reports themselves are kept.
+logs/
+!logs/
+!logs/**/eval_report.md
+!logs/**/eval_results.json
+.pytest_cache/
+.DS_Store
+
+# React front end
+web/node_modules/
+web/dist/
+web/tsconfig.tsbuildinfo

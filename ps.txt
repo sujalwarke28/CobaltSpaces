@@ -1,0 +1,151 @@
+================================================================================
+                              CASE STUDY NO. 89
+                        COBALT CREEK CO-WORKING SPACE
+             Building a Tool-Using Booking and Billing Assistant
+================================================================================
+
+Course           : LLM, RAG & Agentic AI
+Course Outcome   : CO4
+Topic            : Function-Calling Agent with Custom Tools
+Reference        : LLM, RAG & Agentic AI - Case Study / Problem Statement, Page 18
+
+================================================================================
+1. PROBLEM STATEMENT
+================================================================================
+
+Cobalt Creek Co-working Space rents desks, meeting rooms and a podcast studio
+to freelancers and small teams.
+
+Front-desk staff spend most of the day answering the same requests:
+    - Is a room free on Friday?
+    - Book it.
+    - Cancel it.
+    - What is my balance?
+    - Send me the invoice.
+
+The owner wants a chat assistant that CARRIES OUT these actions rather than
+just describing them.
+
+You will build an agent that uses the model's function-calling capability with
+custom tools connected to a small backend. The assistant must:
+    - choose the right tool,
+    - pass correct arguments,
+    - ask for missing information, and
+    - never perform a booking or cancellation the user has not confirmed.
+
+================================================================================
+2. TOOLS TO BE IMPLEMENTED
+================================================================================
+
+--------------------------------------------------------------------------------
+TOOL 1 : check_availability
+--------------------------------------------------------------------------------
+  Arguments    : resource, date, start, end
+  Returns      : Free / busy and price
+  Side effect  : None
+
+--------------------------------------------------------------------------------
+TOOL 2 : book_resource
+--------------------------------------------------------------------------------
+  Arguments    : member_id, resource, date, start, end
+  Returns      : Booking id
+  Side effect  : Creates booking
+
+--------------------------------------------------------------------------------
+TOOL 3 : cancel_booking
+--------------------------------------------------------------------------------
+  Arguments    : member_id, booking_id
+  Returns      : Refund amount
+  Side effect  : Cancels booking
+
+--------------------------------------------------------------------------------
+TOOL 4 : get_balance
+--------------------------------------------------------------------------------
+  Arguments    : member_id
+  Returns      : Credits and dues
+  Side effect  : None
+
+--------------------------------------------------------------------------------
+TOOL 5 : send_invoice
+--------------------------------------------------------------------------------
+  Arguments    : member_id, month
+  Returns      : Confirmation
+  Side effect  : Sends email
+
+--------------------------------------------------------------------------------
+QUICK REFERENCE TABLE
+--------------------------------------------------------------------------------
+TOOL                | ARGUMENTS                                   | RETURNS                | SIDE EFFECT
+--------------------+---------------------------------------------+------------------------+------------------
+check_availability  | resource, date, start, end                  | Free / busy and price  | None
+book_resource       | member_id, resource, date, start, end       | Booking id             | Creates booking
+cancel_booking      | member_id, booking_id                       | Refund amount          | Cancels booking
+get_balance         | member_id                                   | Credits and dues       | None
+send_invoice        | member_id, month                            | Confirmation           | Sends email
+--------------------------------------------------------------------------------
+
+================================================================================
+3. TASKS
+================================================================================
+
+TASK 1 - Implement the tools and backend
+    Implement the five tools over a small database (SQLite is sufficient) with
+    input validation, and describe each tool to the model with a precise JSON
+    schema and description.
+
+TASK 2 - Write the agent loop
+    Send the user message and tool definitions, execute any tool calls the
+    model returns, feed results back, and continue until the model produces a
+    final answer. Limit the number of loop iterations.
+
+TASK 3 - Add a confirmation step
+    For tools with side effects, the agent must state what it is about to do
+    and wait for an explicit 'yes' before calling the tool.
+
+TASK 4 - Handle errors
+    Handle the following cases:
+        - double-booked slot
+        - unknown member
+        - past date
+        - malformed arguments from the model
+    Show that the agent recovers gracefully and explains the problem to the
+    user.
+
+TASK 5 - Test with scripted conversations
+    Test with at least 20 scripted conversations, including:
+        - requests with missing details ("book the big room tomorrow")
+        - requests needing two tools in sequence
+        - requests no tool can fulfil
+    Record tool-selection accuracy and argument accuracy.
+
+TASK 6 - Write a short security note
+    How could a user trick the agent into acting for another member, and what
+    checks in the tool layer prevent it?
+
+================================================================================
+4. OBJECTIVES
+================================================================================
+
+1. Implement function calling with typed tool schemas and an execution loop.
+2. Design safe tools with validation, confirmation and error handling.
+3. Evaluate tool-selection and argument accuracy on realistic dialogues.
+
+================================================================================
+5. OUTCOMES
+================================================================================
+
+- Students can build a working function-calling agent with custom tools.
+- Students can design human-confirmation steps for side-effecting actions.
+- Students can identify and mitigate basic authorisation risks in agents.
+
+================================================================================
+6. DELIVERABLES
+================================================================================
+
+[ ] Source code for tools, backend and agent loop.
+[ ] Test log of 20 conversations with accuracy summary.
+[ ] One-page security note.
+
+================================================================================
+                                END OF DOCUMENT
+================================================================================
